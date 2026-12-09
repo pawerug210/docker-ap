@@ -69,6 +69,9 @@ and have deterministic environment with wifi interface.
 * **DRIVER**: WIFI driver to use (default: nl80211)
 * **HT_CAPAB**: WIFI HT capabilities for 802.11n (default: [HT40-][SHORT-GI-20][SHORT-GI-40]) 
 * **MODE**: Mode to run in guest/host (default: host)
+* **AP_ISOLATE**: set to 1 to isolate WiFi clients from each other (default: 0)
+* **APP_DOMAIN**: domain resolved to the AP address for WiFi clients (required)
+* **APP_PORTS**: comma-separated published host ports WiFi clients may reach, e.g. `80,8765` (required)
 
 ## License
 

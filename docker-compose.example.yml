@@ -1,0 +1,20 @@
+version: "3.8"
+
+services:
+  ap:
+    build: .
+    # Or use your own registry image:
+    # image: ghcr.io/YOUR_ORG/docker-ap:latest
+    container_name: ap
+    environment:
+      - INTERFACE=${INTERFACE}
+      - OUTGOINGS=${OUTGOINGS}
+      - SSID=${SSID}
+      - CHANNEL=${CHANNEL}
+      - WPA_PASSPHRASE=${WPA_PASSPHRASE:?Set WPA_PASSPHRASE in .env}
+      - APP_DOMAIN=${APP_DOMAIN:?Set APP_DOMAIN in .env}
+      - APP_PORTS=${APP_PORTS:?Set APP_PORTS in .env}
+    # docker.sock is NOT needed in host mode (only guest mode uses it)
+    privileged: true
+    network_mode: host
+    restart: unless-stopped
